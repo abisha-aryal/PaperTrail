@@ -1,9 +1,3 @@
-// Add subjects for other semesters here
-const subjectsBySemester = {
-  3: ['Data Structures and Algorithms', 'Database Management System',
-      'Calculus II', 'Probability and Statistics', 'Java']
-};
-
 const $ = id => document.getElementById(id);
 
 function select(element) {
@@ -11,20 +5,24 @@ function select(element) {
   element.classList.add('active');
 }
 
-function showSubjects(semester) {
-  const subjects = subjectsBySemester[semester] || [];
+async function showSubjects(semester) {
   $('subjects').innerHTML = '';
   $('papers').hidden = true;
-  $('subjectTable').hidden = subjects.length === 0;
-  $('subjectTitle').textContent = subjects.length
-    ? `Semester ${semester} subjects`
-    : `Semester ${semester} subjects are coming soon`;
+  $('subjectTitle').textContent = 'Loading...';
 
-  subjects.forEach((subject, index) => {
+  const { data, error } = await db.from('subjects')
+    .select('id, name').eq('semester', semester).order('id');
+
+  $('subjects').innerHTML = '';
+  $('subjectTable').hidden = !data?.length;
+  $('subjectTitle').textContent = error ? 'Could not load subjects'
+    : data.length ? `Semester ${semester} subjects` : 'Coming soon';
+
+  data?.forEach((subject, index) => {
     const row = $('subjects').insertRow();
     row.insertCell().textContent = index + 1;
     const button = document.createElement('button');
-    button.textContent = subject;
+    button.textContent = subject.name;
     row.insertCell().appendChild(button);
     row.addEventListener('click', () => {
       select(row);
@@ -33,12 +31,23 @@ function showSubjects(semester) {
   });
 }
 
-function showPapers(subject) {
-  $('paperTitle').textContent = `${subject} papers`;
-  // Replace # with your PDF links
-  $('paperList').innerHTML = [2025, 2024, 2023]
-    .map(year => `<tr><td>${year}</td><td><a href="#">View paper</a></td></tr>`)
-    .join('');
+async function showPapers(subject) {
+  const { data, error } = await db.from('papers')
+    .select('year, file_path').eq('subject_id', subject.id);
+
+  $('paperTitle').textContent = error ? 'Could not load papers'
+    : data.length ? `${subject.name} papers` : 'No papers yet';
+  $('paperList').innerHTML = '';
+
+  data?.forEach(paper => {
+    const row = $('paperList').insertRow();
+    row.insertCell().textContent = paper.year;
+    const link = document.createElement('a');
+    link.textContent = 'View paper';
+    link.target = '_blank';
+    link.href = db.storage.from('papers').getPublicUrl(paper.file_path).data.publicUrl;
+    row.insertCell().appendChild(link);
+  });
   $('papers').hidden = false;
 }
 
@@ -53,7 +62,7 @@ for (let i = 1; i <= 8; i++) {
 }
 $('semesters').children[2].click();
 
-// AI chat
+// AI chat (n8n comes later)
 document.querySelectorAll('[data-open-chat]').forEach(button => {
   button.addEventListener('click', () => $('chat').hidden = false);
 });
@@ -73,6 +82,5 @@ $('chatForm').addEventListener('submit', event => {
   if (!question) return;
   addMessage(question, 'user');
   $('chatInput').value = '';
-  // Connect your AI backend here
   addMessage('The AI is not connected yet.', 'bot');
 });

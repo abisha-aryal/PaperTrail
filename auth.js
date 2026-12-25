@@ -10,6 +10,8 @@ $('authForm').addEventListener('submit', async event => {
 
 $('signupButton').addEventListener('click', async () => {
   if (!$('authForm').reportValidity()) return;
-  const { error } = await db.auth.signUp(details());
-  $('status').textContent = error ? error.message : 'Check your email to confirm.';
+  const { data, error } = await db.auth.signUp(details());
+  if (error) $('status').textContent = error.message;
+  else if (data.session) location.href = 'index.html';
+  else $('status').textContent = 'Check your email to confirm.';
 });
