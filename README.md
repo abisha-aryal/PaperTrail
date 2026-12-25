@@ -4,17 +4,19 @@
 
 ### [Click here to open PaperTrail](https://abisha-aryal.github.io/PaperTrail/)
 
-PaperTrail is a web application built for Engineering students at Pokhara University who want to spend less time searching for papers and more time preparing. Sign up, choose a semester and open a subject.
+PaperTrail is a web application built for Engineering students at Pokhara University who want to spend less time searching for papers and more time preparing. 
+Sign up, choose a semester and open a subject.
 
 ---
 
 ## Problem
 
-Past question papers are usually scattered across group chats, drives and photocopies. Finding the right one before an exam takes time. PaperTrail gives students a single place to open them.
+Past question papers are usually scattered across group chats, drives and photocopies. Finding the right one before an exam takes time. 
+PaperTrail gives students a single place to open them.
 
 ## Features
 
-- Secure sign up and login with Supabase Auth
+- Secure sign up and login with Supabase Authentication
 - Protected home page for logged-in users
 - Semester-wise subjects loaded from the database
 - Past question papers in PDF format
