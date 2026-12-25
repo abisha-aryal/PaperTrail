@@ -1,18 +1,22 @@
 # PaperTrail
 
-PaperTrail is a web application that keeps past question papers in one place, organised by semester and subject. 
-It is built for Software Engineering students at Pokhara University who want to spend less time searching for papers and more time preparing.
+**Past question papers, organised by semester and subject.**
+
+### [Click here to open PaperTrail](https://abisha-aryal.github.io/PaperTrail/)
+
+PaperTrail is a web application built for Engineering students at Pokhara University who want to spend less time searching for papers and more time preparing. Sign up, choose a semester and open a subject.
+
+---
 
 ## Problem
 
-Past question papers are usually scattered across group chats, drives and photocopies.
-Finding the right one before an exam takes time. PaperTrail gives students a single place to open them.
+Past question papers are usually scattered across group chats, drives and photocopies. Finding the right one before an exam takes time. PaperTrail gives students a single place to open them.
 
 ## Features
 
-- User sign up and login
+- Secure sign up and login with Supabase Auth
 - Protected home page for logged-in users
-- Semester-wise list of subjects loaded from the database
+- Semester-wise subjects loaded from the database
 - Past question papers in PDF format
 - Simple, responsive interface
 
@@ -24,6 +28,7 @@ Finding the right one before an exam takes time. PaperTrail gives students a sin
 | Authentication | Supabase Auth          |
 | Database       | Supabase (PostgreSQL)  |
 | File storage   | Supabase Storage       |
+| Hosting        | GitHub Pages           |
 
 ## Project Structure
 
@@ -44,9 +49,9 @@ PaperTrail/
 
 **papers**: `id`, `subject_id`, `year`, `file_path`
 
-Each paper belongs to one subject. Row Level Security is enabled, and visitors have read-only access to both tables.
+Each paper belongs to one subject. Row Level Security is enabled, and both tables are read-only for visitors.
 
-## Getting Started
+## Running Locally
 
 1. Clone the repository:
    ```bash
@@ -55,13 +60,12 @@ Each paper belongs to one subject. Row Level Security is enabled, and visitors h
 2. Open the folder in Visual Studio Code.
 3. Install the Live Server extension.
 4. Right-click `index.html` and select **Open with Live Server**.
-5. Sign up, then log in.
 
-To use your own backend, create a Supabase project and add its URL and publishable key to `config.js`.
+To use your own backend, create a Supabase project with the tables above and add its URL and publishable key to `config.js`.
 
 ## Current Status
 
-Semester 3 is available. Papers for other semesters and subjects are being added.
+Version 1.0 is live, with Semester 3 papers.
 
 ## Roadmap
 
