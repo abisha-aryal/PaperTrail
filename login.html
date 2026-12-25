@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - PaperTrail</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <form class="card auth" id="authForm">
+    <h2>Welcome</h2>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" minlength="8" required>
+    <button type="submit" class="btn primary">Log in</button>
+    <button type="button" class="btn" id="signupButton">Sign up</button>
+    <p id="status"></p>
+  </form>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
