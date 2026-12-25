@@ -1,8 +1,103 @@
 <!DOCTYPE html>
-<html lang="en">                
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>My Website</title>
-        <link rel="stylesheet" href="styles.css">                       
-                            
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PaperTrail</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a href="#" class="logo">Paper<span>Trail</span></a>
+      <nav>
+        <a href="#library">Papers</a>
+        <a href="#topics">Topics</a>
+        <a href="#features">Features</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Every past paper,<br>in one place.</h1>
+        <p class="lead">Choose your semester, open a subject and start preparing.</p>
+        <a href="#library" class="btn primary">Choose semester</a>
+        <button class="btn" data-open-chat>Ask the AI bot</button>
+      </div>
+      <table>
+        <tr><th>S.N.</th><th>Semester 3 subjects</th></tr>
+        <tr><td>1</td><td>Data Structures and Algorithms</td></tr>
+        <tr><td>2</td><td>Database Management System</td></tr>
+        <tr><td>3</td><td>Calculus II</td></tr>
+        <tr><td>4</td><td>Probability and Statistics</td></tr>
+        <tr><td>5</td><td>Java</td></tr>
+      </table>
+    </section>
+
+    <section id="library">
+      <h2>Choose your semester</h2>
+      <p>Software Engineering</p>
+      <div class="semesters" id="semesters"></div>
+
+      <h3 id="subjectTitle"></h3>
+      <table id="subjectTable">
+        <thead><tr><th>S.N.</th><th>Subject</th></tr></thead>
+        <tbody id="subjects"></tbody>
+      </table>
+
+      <div id="papers" hidden>
+        <h3 id="paperTitle"></h3>
+        <table>
+          <thead><tr><th>Year</th><th>Paper</th></tr></thead>
+          <tbody id="paperList"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="topics">
+      <h2>What to study first</h2>
+      <p>Data Structures (sample data)</p>
+      <table>
+        <tr><th>S.N.</th><th>Topic</th><th>Priority</th></tr>
+        <tr><td>1</td><td>Trees and traversals</td><td>High</td></tr>
+        <tr><td>2</td><td>Sorting algorithms</td><td>High</td></tr>
+        <tr><td>3</td><td>Stacks and queues</td><td>Medium</td></tr>
+        <tr><td>4</td><td>Hashing</td><td>Low</td></tr>
+      </table>
+    </section>
+
+    <section id="features">
+      <h2>What you get</h2>
+      <div class="grid">
+        <article class="card"><h3>Past papers</h3><p>Arranged by semester, subject and year.</p></article>
+        <article class="card"><h3>Important topics</h3><p>See what gets asked again and again.</p></article>
+        <article class="card"><h3>AI bot</h3><p>Ask when a concept is confusing.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 PaperTrail</footer>
+
+  <button class="ai-button" data-open-chat>Ask AI</button>
+
+  <div class="chat" id="chat" hidden>
+    <div class="chat-header">
+      <span>Study helper</span>
+      <button id="closeChat" aria-label="Close chat">✕</button>
+    </div>
+    <div class="messages" id="messages">
+      <p class="bot">Hi! What are you studying today?</p>
+    </div>
+    <form id="chatForm">
+      <input type="text" id="chatInput" placeholder="Type your question" aria-label="Your question" autocomplete="off">
+      <button type="submit" class="btn primary">Send</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
